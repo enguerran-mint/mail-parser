@@ -589,7 +589,7 @@ class MailParser(object):
         # object headers
         elif name_header in ADDRESSES_HEADERS:
             h = decode_header_part(self.message.get(name_header, six.text_type()))
-            return email.utils.getaddresses([h])
+            return email.utils.getaddresses([h], strict=False)
 
         # others headers
         else:
